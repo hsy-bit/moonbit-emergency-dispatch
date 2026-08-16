@@ -12,6 +12,13 @@ import {
 // Errors
 
 // Types and methods
+pub(all) struct ALNSConfig {
+  max_iterations : Int
+  removal_fraction : Double
+  reaction_factor : Double
+} derive(Eq, @debug.Debug)
+pub fn ALNSConfig::default_config() -> Self
+
 pub(all) struct Chromosome {
   genes : Array[Int]
   fitness : Double
@@ -19,6 +26,12 @@ pub(all) struct Chromosome {
 pub fn Chromosome::mutate_swap(Self, Int, Int) -> Self
 pub fn Chromosome::ox_crossover(Self, Self, Int, Int) -> Self
 pub fn Chromosome::random(Array[Int], Int) -> Self
+
+pub(all) enum DestroyOperator {
+  RandomRemoval
+  WorstCostRemoval
+  DistanceRemoval
+} derive(Eq, @debug.Debug)
 
 pub(all) struct DispatchPlan {
   routes : Array[VehicleRoute]
@@ -39,6 +52,25 @@ pub(all) struct HybridSolverConfig {
 } derive(Eq, @debug.Debug)
 pub fn HybridSolverConfig::default_config() -> Self
 
+pub(all) enum RepairOperator {
+  GreedyInsertion
+  RegretTwoInsertion
+} derive(Eq, @debug.Debug)
+
+pub(all) struct RoadClosureEvent {
+  from_node : Int
+  to_node : Int
+  event_time_min : Double
+} derive(Eq, @debug.Debug)
+
+pub(all) struct SAConfig {
+  initial_temperature : Double
+  cooling_rate : Double
+  min_temperature : Double
+  steps_per_temp : Int
+} derive(Eq, @debug.Debug)
+pub fn SAConfig::default_config() -> Self
+
 pub(all) enum TabuMove {
   SwapNodes(Int, Int)
   RelocateNode(Int, Int)
@@ -55,7 +87,10 @@ pub(all) struct VRPTWProblem {
 pub fn VRPTWProblem::decode_chromosome(Self, Chromosome) -> DispatchPlan
 pub fn VRPTWProblem::evaluate_route(Self, @core.Equipment, Array[Int]) -> VehicleRoute
 pub fn VRPTWProblem::new(@graph.DynamicGraph, Array[@core.Node], Array[@core.Node], Array[@core.Equipment], @core.WeatherSeverity) -> Self
+pub fn VRPTWProblem::re_dispatch_on_closure(Self, DispatchPlan, RoadClosureEvent) -> DispatchPlan
+pub fn VRPTWProblem::solve_alns(Self, ALNSConfig) -> DispatchPlan
 pub fn VRPTWProblem::solve_hybrid(Self, HybridSolverConfig) -> DispatchPlan
+pub fn VRPTWProblem::solve_simulated_annealing(Self, SAConfig) -> DispatchPlan
 pub fn VRPTWProblem::tabu_search_refine(Self, Chromosome, Int, Int) -> Chromosome
 
 pub(all) struct VehicleRoute {

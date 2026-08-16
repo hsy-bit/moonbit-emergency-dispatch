@@ -2,12 +2,19 @@
 package "hsy-bit/moonbit-emergency-dispatch/src/spec"
 
 import {
+  "hsy-bit/moonbit-emergency-dispatch/src/core",
   "hsy-bit/moonbit-emergency-dispatch/src/dispatch",
   "moonbitlang/core/debug",
 }
 
 // Values
 pub fn verify_dispatch_contract(@dispatch.VRPTWProblem, @dispatch.DispatchPlan) -> ContractValidationResult
+
+pub fn verify_energy_budget_contract(@dispatch.VRPTWProblem, @dispatch.DispatchPlan, Double) -> Bool
+
+pub fn verify_hazmat_safety_contract(@dispatch.VRPTWProblem, @dispatch.DispatchPlan, Array[Int]) -> Bool
+
+pub fn verify_shelter_capacity_contract(Array[@core.Node], Map[Int, Int]) -> Bool
 
 // Errors
 

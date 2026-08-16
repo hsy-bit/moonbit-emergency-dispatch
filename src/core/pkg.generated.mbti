@@ -6,8 +6,25 @@ import {
 }
 
 // Values
+pub fn compute_site_priority_score(Node) -> Double
+
+pub fn split_demand_for_capacity(ResourceDemand, Double) -> Array[ResourceDemand]
+
+pub fn summarize_fleet_capacity(Array[Equipment]) -> FleetCapacitySummary
+
+pub fn triage_disaster_sites(Array[Node]) -> Array[PrioritizedDemandItem]
 
 // Errors
+pub(all) suberror DispatchError {
+  NodeNotFound(Int)
+  DepotCapacityExceeded(depot_id~ : Int, requested~ : Double, capacity~ : Double)
+  VehiclePayloadExceeded(vehicle_id~ : Int, payload~ : Double, limit~ : Double)
+  TimeWindowViolation(node_id~ : Int, arrival~ : Double, latest~ : Double)
+  ImpassableRoute(from_id~ : Int, to_id~ : Int, reason~ : String)
+  EmptyFleetAvailable
+  InvalidParameter(String)
+} derive(Eq, @debug.Debug)
+pub fn DispatchError::to_string(Self) -> String
 
 // Types and methods
 pub(all) struct EdgeImpedance {
@@ -26,6 +43,20 @@ pub fn EdgeImpedance::new_road(Int, Int, Double, Double, Double) -> Self
 pub fn EdgeImpedance::travel_time_minutes(Self, WeatherSeverity, Bool, Bool) -> Double
 pub fn EdgeImpedance::traversal_risk_cost(Self, WeatherSeverity) -> Double
 
+pub(all) struct EnvironmentHazard {
+  aftershock_risk_index : Double
+  landslide_susceptibility : Double
+  flood_water_velocity_mps : Double
+  visibility_distance_meters : Double
+  ambient_temperature_celsius : Double
+  elapsed_disaster_hours : Double
+} derive(Eq, @debug.Debug)
+pub fn EnvironmentHazard::baseline() -> Self
+pub fn EnvironmentHazard::compute_risk_multiplier(Self) -> Double
+pub fn EnvironmentHazard::compute_speed_multiplier(Self, Bool, Bool) -> Double
+pub fn EnvironmentHazard::earthquake_aftershock(Double) -> Self
+pub fn EnvironmentHazard::flash_flood(Double, Double) -> Self
+
 pub(all) struct Equipment {
   id : Int
   name : String
@@ -41,15 +72,36 @@ pub(all) struct Equipment {
 } derive(Eq, @debug.Debug)
 pub fn Equipment::compute_energy_consumed(Self, Double, Double) -> Double
 pub fn Equipment::create_amphibious_boat(Int, String, Int) -> Self
+pub fn Equipment::create_amphibious_hovercraft(Int, String, Int) -> Self
 pub fn Equipment::create_ex_proof_vehicle(Int, String, Int) -> Self
 pub fn Equipment::create_heavy_truck(Int, String, Int, Double) -> Self
+pub fn Equipment::create_medical_helicopter(Int, String, Int) -> Self
 pub fn Equipment::create_rescue_drone(Int, String, Int) -> Self
+pub fn Equipment::create_satellite_comm_van(Int, String, Int) -> Self
+
+pub(all) enum EquipmentCategory {
+  HeavyExcavator
+  MedicalHelicopter
+  ChemicalHazmatVehicle
+  AmphibiousHovercraft
+  SatelliteCommVehicle
+  HeavyTransportTruck
+} derive(Eq, @debug.Debug)
 
 pub(all) enum ExplosionProofLevel {
   None
   Basic
   High
   MilitaryGrade
+} derive(Eq, @debug.Debug)
+
+pub(all) struct FleetCapacitySummary {
+  total_units : Int
+  total_payload_kg : Double
+  helicopter_count : Int
+  drone_count : Int
+  hovercraft_count : Int
+  hazmat_certified_count : Int
 } derive(Eq, @debug.Debug)
 
 pub(all) struct Node {
@@ -82,6 +134,13 @@ pub(all) enum PowerType {
   GasolineMedium
   ElectricBattery
   HydrogenFuelCell
+} derive(Eq, @debug.Debug)
+
+pub(all) struct PrioritizedDemandItem {
+  site_id : Int
+  urgency : UrgencyLevel
+  demand : ResourceDemand
+  weighted_priority_score : Double
 } derive(Eq, @debug.Debug)
 
 pub(all) struct ResourceDemand {

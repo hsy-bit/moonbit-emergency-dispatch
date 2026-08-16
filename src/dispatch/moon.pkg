@@ -1,4 +1,5 @@
 import {
+  "moonbitlang/core/math",
   "hsy-bit/moonbit-emergency-dispatch/src/core",
   "hsy-bit/moonbit-emergency-dispatch/src/graph",
 }

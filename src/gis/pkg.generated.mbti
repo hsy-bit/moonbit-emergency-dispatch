@@ -9,11 +9,17 @@ import {
 }
 
 // Values
+pub fn cluster_disaster_sites(Array[@core.Node], Double, Int) -> Array[DisasterCluster]
+
 pub fn compute_bounding_box(Array[@core.Node]) -> BoundingBox
 
 pub fn export_graph_geojson(@graph.DynamicGraph) -> String
 
 pub fn export_route_geojson(@dispatch.VehicleRoute, @graph.DynamicGraph) -> String
+
+pub fn export_route_gpx(@dispatch.VehicleRoute, @graph.DynamicGraph) -> String
+
+pub fn is_same_h3_cell(GeoCoord, GeoCoord, Int) -> Bool
 
 // Errors
 
@@ -23,6 +29,14 @@ pub(all) struct BoundingBox {
   max_lat : Double
   min_lon : Double
   max_lon : Double
+} derive(Eq, @debug.Debug)
+
+pub(all) struct DisasterCluster {
+  cluster_id : Int
+  member_nodes : Array[@core.Node]
+  centroid_latitude : Double
+  centroid_longitude : Double
+  total_population : Int
 } derive(Eq, @debug.Debug)
 
 pub(all) struct GeoCoord {
@@ -35,6 +49,7 @@ pub(all) struct H3Index {
   resolution : Int
   grid_id : String
 } derive(Eq, @debug.Debug)
+pub fn H3Index::get_ring_neighbors(Self, Int) -> Array[Self]
 
 // Type aliases
 

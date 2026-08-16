@@ -21,11 +21,13 @@ pub fn DynamicGraph::add_edge(Self, @core.EdgeImpedance) -> Unit
 pub fn DynamicGraph::add_node(Self, @core.Node) -> Unit
 pub fn DynamicGraph::add_waterway(Self, Int, Int, Double) -> Unit
 pub fn DynamicGraph::astar_shortest_path(Self, Int, Int, @core.WeatherSeverity, @core.Equipment) -> PathResult
+pub fn DynamicGraph::bidirectional_astar_path(Self, Int, Int, @core.WeatherSeverity, @core.Equipment) -> PathResult
 pub fn DynamicGraph::dijkstra_shortest_path(Self, Int, Int, @core.WeatherSeverity, @core.Equipment) -> PathResult
 pub fn DynamicGraph::filter_passable_subgraph(Self, @core.Equipment, @core.WeatherSeverity) -> Self
 pub fn DynamicGraph::heuristic_time(Self, Int, Int, Double) -> Double
 pub fn DynamicGraph::new() -> Self
 pub fn DynamicGraph::update_road_condition(Self, Int, Int, @core.RoadCondition) -> Unit
+pub fn DynamicGraph::yen_k_shortest_paths(Self, Int, Int, Int, @core.WeatherSeverity, @core.Equipment) -> Array[PathResult]
 
 pub(all) struct PathResult {
   path_nodes : Array[Int]
@@ -35,6 +37,22 @@ pub(all) struct PathResult {
   is_reachable : Bool
 } derive(Eq, @debug.Debug)
 pub fn PathResult::none_path() -> Self
+
+pub(all) struct TemporalNetwork {
+  graph : DynamicGraph
+  closures : Array[TemporalRoadClosure]
+} derive(@debug.Debug)
+pub fn TemporalNetwork::add_closure(Self, TemporalRoadClosure) -> Unit
+pub fn TemporalNetwork::is_edge_open_at(Self, Int, Int, Double) -> Bool
+pub fn TemporalNetwork::new(DynamicGraph) -> Self
+pub fn TemporalNetwork::time_dependent_shortest_path(Self, Int, Int, Double, @core.WeatherSeverity, @core.Equipment) -> PathResult
+
+pub(all) struct TemporalRoadClosure {
+  from_node : Int
+  to_node : Int
+  start_time_min : Double
+  end_time_min : Double
+} derive(Eq, @debug.Debug)
 
 // Type aliases
 

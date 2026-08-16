@@ -177,6 +177,62 @@ fn run_flood_scenario() -> Unit {
 }
 
 ///|
+fn run_chemical_hazmat_scenario() -> Unit {
+  println("===============================================================")
+  println(" [SCENARIO 3] Chemical Plant Explosion & Toxic Gas Leak Crisis ")
+  println("===============================================================")
+
+  let graph = @graph.DynamicGraph::new()
+  let d1 = @core.Node::create_depot(
+    1, "Hazmat Response Base", 31.00, 121.00, 10.0,
+  )
+  let tw = @core.TimeWindow::new(0.0, 90.0, 15.0)
+
+  let s1 = @core.Node::create_disaster_site(
+    301,
+    "Ethylene Plant Core Fire Zone",
+    31.10,
+    121.15,
+    15.0,
+    tw,
+    @core.UrgencyLevel::Critical,
+    {
+      medical_kits: 100,
+      heavy_machinery: 1,
+      life_boats: 0,
+      drones: 1,
+      food_water_tons: 1.0,
+    },
+    500,
+  )
+
+  graph.add_node(d1)
+  graph.add_node(s1)
+  graph.add_bidirectional_road(1, 301, 18.0, 80.0, 0.5)
+
+  let ex_veh = @core.Equipment::create_ex_proof_vehicle(
+    99, "Ex-Proof Chemical Tanker #99", 1,
+  )
+  let problem = @dsp.VRPTWProblem::new(
+    graph,
+    [d1],
+    [s1],
+    [ex_veh],
+    @core.WeatherSeverity::FogDense,
+  )
+
+  let plan = problem.solve_alns(@dsp.ALNSConfig::default_config())
+  let safety_pass = @spec.verify_hazmat_safety_contract(problem, plan, [301])
+
+  println(
+    " > ALNS Solver Fleet Distance: " +
+    plan.total_fleet_distance_km.to_string() +
+    " km",
+  )
+  println(" > Explosion Proof Safety Verified: " + safety_pass.to_string())
+}
+
+///|
 fn main {
   println("*****************************************************************")
   println(" MoonBit Emergency Equipment Dispatch & Safe Route Optimization  ")
@@ -187,5 +243,7 @@ fn main {
   println("")
   run_flood_scenario()
   println("")
-  println(">> All dispatch scenarios completed successfully!")
+  run_chemical_hazmat_scenario()
+  println("")
+  println(">> All 3 emergency dispatch scenarios completed successfully!")
 }

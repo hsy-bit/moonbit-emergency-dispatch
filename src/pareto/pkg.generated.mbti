@@ -9,11 +9,17 @@ import {
 // Values
 pub fn calculate_crowding_distance(Array[ParetoCandidate]) -> Array[ParetoCandidate]
 
+pub fn calculate_spea2_fitness(ParetoArchive) -> Array[Double]
+
+pub fn compute_3d_hypervolume(ParetoArchive, Double, Double, Double) -> Double
+
 pub fn evaluate_plan_objective(@dispatch.DispatchPlan, @dispatch.VRPTWProblem) -> ParetoObjective
 
 pub fn non_dominated_sort(Array[ParetoCandidate]) -> Array[Array[ParetoCandidate]]
 
 pub fn select_best_topsis(ParetoArchive, DecisionWeights) -> ParetoCandidate?
+
+pub fn select_best_vikor(ParetoArchive, DecisionWeights, Double) -> ParetoCandidate?
 
 // Errors
 
