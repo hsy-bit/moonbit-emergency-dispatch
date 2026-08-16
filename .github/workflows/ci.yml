@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup MoonBit
+        uses: moonbitlang/setup-moonbit@v1
+
+      - name: Check code formatting
+        run: moon fmt --deny-warn
+
+      - name: Check interface definitions
+        run: moon info --deny-warn
+
+      - name: Type check project
+        run: moon check --target all
+
+      - name: Run test suite
+        run: moon test

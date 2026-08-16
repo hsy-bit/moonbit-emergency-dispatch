@@ -1,0 +1,5 @@
+target/
+.mooncakes/
+*.sol.mbt
+*.bak
+.DS_Store
