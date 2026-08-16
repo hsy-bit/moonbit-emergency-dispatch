@@ -38,7 +38,7 @@ pub fn EdgeImpedance::new_road(
   to_node : Int,
   distance_km : Double,
   speed_limit : Double,
-  risk : Double
+  risk : Double,
 ) -> EdgeImpedance {
   {
     from_node,
@@ -59,7 +59,7 @@ pub fn EdgeImpedance::effective_speed(
   self : EdgeImpedance,
   weather : WeatherSeverity,
   is_amphibious : Bool,
-  is_drone : Bool
+  is_drone : Bool,
 ) -> Double {
   if self.road_condition == RoadCondition::Blocked {
     return 0.0
@@ -100,8 +100,15 @@ pub fn EdgeImpedance::effective_speed(
     1.0 + self.gradient_slope * 0.5
   }
 
-  let final_speed = self.speed_limit_kph * damage_multiplier * weather_multiplier * slope_multiplier
-  if final_speed < 1.0 { 1.0 } else { final_speed }
+  let final_speed = self.speed_limit_kph *
+    damage_multiplier *
+    weather_multiplier *
+    slope_multiplier
+  if final_speed < 1.0 {
+    1.0
+  } else {
+    final_speed
+  }
 }
 
 ///|
@@ -110,13 +117,13 @@ pub fn EdgeImpedance::travel_time_minutes(
   self : EdgeImpedance,
   weather : WeatherSeverity,
   is_amphibious : Bool,
-  is_drone : Bool
+  is_drone : Bool,
 ) -> Double {
   let speed = self.effective_speed(weather, is_amphibious, is_drone)
   if speed <= 0.0 {
     1000000000.0 // Impassable route delay
   } else {
-    (self.base_distance_km / speed) * 60.0
+    self.base_distance_km / speed * 60.0
   }
 }
 
@@ -124,7 +131,7 @@ pub fn EdgeImpedance::travel_time_minutes(
 /// Compute total risk cost incurred when traversing this edge segment.
 pub fn EdgeImpedance::traversal_risk_cost(
   self : EdgeImpedance,
-  weather : WeatherSeverity
+  weather : WeatherSeverity,
 ) -> Double {
   let base_risk = self.risk_factor * self.base_distance_km
   let weather_risk_mult = match weather {

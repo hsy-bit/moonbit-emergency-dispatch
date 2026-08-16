@@ -24,7 +24,11 @@ test "EdgeImpedance effective speed under weather and damage" {
   let speed_clear = edge.effective_speed(WeatherSeverity::Clear, false, false)
   inspect(speed_clear, content="60")
 
-  let speed_rain = edge.effective_speed(WeatherSeverity::RainHeavy, false, false)
+  let speed_rain = edge.effective_speed(
+    WeatherSeverity::RainHeavy,
+    false,
+    false,
+  )
   inspect(speed_rain < speed_clear, content="true")
 }
 

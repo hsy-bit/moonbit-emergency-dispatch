@@ -17,13 +17,13 @@ jobs:
         uses: moonbitlang/setup-moonbit@v1
 
       - name: Check code formatting
-        run: moon fmt --deny-warn
+        run: moon fmt --check
 
       - name: Check interface definitions
-        run: moon info --deny-warn
+        run: moon info
 
-      - name: Type check project
-        run: moon check --target all
+      - name: Type check project with deny warnings
+        run: moon check --deny-warn --target all
 
       - name: Run test suite
         run: moon test

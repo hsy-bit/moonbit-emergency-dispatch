@@ -40,7 +40,7 @@ pub(all) struct TimeWindow {
 pub fn TimeWindow::new(
   earliest : Double,
   latest : Double,
-  max_delay : Double
+  max_delay : Double,
 ) -> TimeWindow {
   let e = if earliest < 0.0 { 0.0 } else { earliest }
   let l = if latest < e { e + 1.0 } else { latest }
@@ -50,7 +50,10 @@ pub fn TimeWindow::new(
 
 ///|
 /// Check if an arrival time falls within the strict hard time window.
-pub fn TimeWindow::is_feasible(self : TimeWindow, arrival_time : Double) -> Bool {
+pub fn TimeWindow::is_feasible(
+  self : TimeWindow,
+  arrival_time : Double,
+) -> Bool {
   arrival_time >= self.earliest && arrival_time <= self.latest
 }
 
@@ -126,7 +129,7 @@ pub fn Node::create_disaster_site(
   tw : TimeWindow,
   urgency : UrgencyLevel,
   demand : ResourceDemand,
-  population : Int
+  population : Int,
 ) -> Node {
   {
     id,
@@ -149,7 +152,7 @@ pub fn Node::create_depot(
   name : String,
   lat : Double,
   lon : Double,
-  elevation : Double
+  elevation : Double,
 ) -> Node {
   let tw = TimeWindow::new(0.0, 1440.0, 0.0)
   {
@@ -174,7 +177,7 @@ pub fn Node::create_shelter(
   lat : Double,
   lon : Double,
   elevation : Double,
-  capacity : Int
+  capacity : Int,
 ) -> Node {
   let tw = TimeWindow::new(0.0, 1440.0, 0.0)
   {
@@ -195,7 +198,9 @@ pub fn Node::create_shelter(
 /// Compute Euclidean distance approximation in kilometers between two geographic nodes.
 pub fn Node::distance_km(self : Node, other : Node) -> Double {
   let dlat = (self.latitude - other.latitude) * 111.0
-  let avg_lat_rad = (self.latitude + other.latitude) / 2.0 * 0.017453292519943295
+  let avg_lat_rad = (self.latitude + other.latitude) /
+    2.0 *
+    0.017453292519943295
   let dlon = (self.longitude - other.longitude) * 111.0 * @math.cos(avg_lat_rad)
   let dele = (self.elevation - other.elevation) / 1000.0
   Double::sqrt(dlat * dlat + dlon * dlon + dele * dele)

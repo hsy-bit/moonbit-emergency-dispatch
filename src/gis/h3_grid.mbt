@@ -51,10 +51,18 @@ pub fn compute_bounding_box(nodes : Array[@core.Node]) -> BoundingBox {
   while i < len {
     let lat = nodes[i].latitude
     let lon = nodes[i].longitude
-    if lat < min_lat { min_lat = lat }
-    if lat > max_lat { max_lat = lat }
-    if lon < min_lon { min_lon = lon }
-    if lon > max_lon { max_lon = lon }
+    if lat < min_lat {
+      min_lat = lat
+    }
+    if lat > max_lat {
+      max_lat = lat
+    }
+    if lon < min_lon {
+      min_lon = lon
+    }
+    if lon > max_lon {
+      max_lon = lon
+    }
     i = i + 1
   }
 

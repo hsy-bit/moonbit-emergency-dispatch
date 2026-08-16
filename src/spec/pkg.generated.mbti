@@ -1,0 +1,24 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "hsy-bit/moonbit-emergency-dispatch/src/spec"
+
+import {
+  "hsy-bit/moonbit-emergency-dispatch/src/dispatch",
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn verify_dispatch_contract(@dispatch.VRPTWProblem, @dispatch.DispatchPlan) -> ContractValidationResult
+
+// Errors
+
+// Types and methods
+pub(all) struct ContractValidationResult {
+  is_reachable_verified : Bool
+  is_time_window_conflict_free : Bool
+  is_payload_bounded : Bool
+  violation_messages : Array[String]
+} derive(Eq, @debug.Debug)
+
+// Type aliases
+
+// Traits

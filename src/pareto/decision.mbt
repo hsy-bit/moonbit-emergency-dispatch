@@ -16,8 +16,8 @@ pub fn DecisionWeights::balanced() -> DecisionWeights {
 /// Select optimal Pareto solution candidate using TOPSIS (Technique for Order Preference by Similarity to Ideal Solution).
 pub fn select_best_topsis(
   archive : ParetoArchive,
-  weights : DecisionWeights
-) -> Option[ParetoCandidate] {
+  weights : DecisionWeights,
+) -> ParetoCandidate? {
   let len = archive.solutions.length()
   if len == 0 {
     return None
@@ -36,12 +36,24 @@ pub fn select_best_topsis(
   let mut i = 0
   while i < len {
     let obj = archive.solutions[i].objective
-    if obj.arrival_time_cost < min_t { min_t = obj.arrival_time_cost }
-    if obj.arrival_time_cost > max_t { max_t = obj.arrival_time_cost }
-    if obj.safety_risk_cost < min_r { min_r = obj.safety_risk_cost }
-    if obj.safety_risk_cost > max_r { max_r = obj.safety_risk_cost }
-    if obj.energy_fuel_cost < min_e { min_e = obj.energy_fuel_cost }
-    if obj.energy_fuel_cost > max_e { max_e = obj.energy_fuel_cost }
+    if obj.arrival_time_cost < min_t {
+      min_t = obj.arrival_time_cost
+    }
+    if obj.arrival_time_cost > max_t {
+      max_t = obj.arrival_time_cost
+    }
+    if obj.safety_risk_cost < min_r {
+      min_r = obj.safety_risk_cost
+    }
+    if obj.safety_risk_cost > max_r {
+      max_r = obj.safety_risk_cost
+    }
+    if obj.energy_fuel_cost < min_e {
+      min_e = obj.energy_fuel_cost
+    }
+    if obj.energy_fuel_cost > max_e {
+      max_e = obj.energy_fuel_cost
+    }
     i = i + 1
   }
 

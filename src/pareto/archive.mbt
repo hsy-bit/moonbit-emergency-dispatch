@@ -16,7 +16,7 @@ pub fn ParetoArchive::new(capacity : Int) -> ParetoArchive {
 /// Add a solution candidate to the archive, maintaining strict non-domination.
 pub fn ParetoArchive::add_solution(
   self : ParetoArchive,
-  candidate : ParetoCandidate
+  candidate : ParetoCandidate,
 ) -> Bool {
   let len = self.solutions.length()
   let filtered = Array::new()

@@ -46,7 +46,7 @@ pub fn DynamicGraph::add_node(self : DynamicGraph, node : @core.Node) -> Unit {
 /// Add a directed edge segment to the graph topology.
 pub fn DynamicGraph::add_edge(
   self : DynamicGraph,
-  edge : @core.EdgeImpedance
+  edge : @core.EdgeImpedance,
 ) -> Unit {
   if !self.adj_list.contains(edge.from_node) {
     self.adj_list.set(edge.from_node, [])
@@ -65,7 +65,7 @@ pub fn DynamicGraph::add_bidirectional_road(
   v : Int,
   dist : Double,
   speed : Double,
-  risk : Double
+  risk : Double,
 ) -> Unit {
   let e1 = @core.EdgeImpedance::new_road(u, v, dist, speed, risk)
   let e2 = @core.EdgeImpedance::new_road(v, u, dist, speed, risk)
@@ -80,7 +80,7 @@ pub fn DynamicGraph::dijkstra_shortest_path(
   start_id : Int,
   target_id : Int,
   weather : @core.WeatherSeverity,
-  equipment : @core.Equipment
+  equipment : @core.Equipment,
 ) -> PathResult {
   if start_id == target_id {
     return {
@@ -129,8 +129,14 @@ pub fn DynamicGraph::dijkstra_shortest_path(
     }
 
     let current_t = min_val
-    let current_k = match dist_km.get(min_node) { Some(k) => k; None => 0.0 }
-    let current_r = match dist_risk.get(min_node) { Some(r) => r; None => 0.0 }
+    let current_k = match dist_km.get(min_node) {
+      Some(k) => k
+      None => 0.0
+    }
+    let current_r = match dist_risk.get(min_node) {
+      Some(r) => r
+      None => 0.0
+    }
 
     for edge in current_edges {
       let edge_t = edge.travel_time_minutes(
@@ -191,9 +197,15 @@ pub fn DynamicGraph::dijkstra_shortest_path(
 
   {
     path_nodes: rev_path,
-    total_distance_km: match dist_km.get(target_id) { Some(k) => k; None => 0.0 },
+    total_distance_km: match dist_km.get(target_id) {
+      Some(k) => k
+      None => 0.0
+    },
     total_time_minutes: final_t,
-    total_risk_cost: match dist_risk.get(target_id) { Some(r) => r; None => 0.0 },
+    total_risk_cost: match dist_risk.get(target_id) {
+      Some(r) => r
+      None => 0.0
+    },
     is_reachable: true,
   }
 }

@@ -29,7 +29,7 @@ pub fn VRPTWProblem::new(
   depots : Array[@core.Node],
   disaster_sites : Array[@core.Node],
   fleet : Array[@core.Equipment],
-  weather : @core.WeatherSeverity
+  weather : @core.WeatherSeverity,
 ) -> VRPTWProblem {
   { graph, depots, disaster_sites, fleet, weather }
 }
@@ -39,7 +39,7 @@ pub fn VRPTWProblem::new(
 pub fn VRPTWProblem::evaluate_route(
   self : VRPTWProblem,
   equipment : @core.Equipment,
-  visit_nodes : Array[Int]
+  visit_nodes : Array[Int],
 ) -> VehicleRoute {
   let depot_id = equipment.home_depot_id
   if visit_nodes.length() == 0 {
@@ -100,7 +100,8 @@ pub fn VRPTWProblem::evaluate_route(
     let p = target_node.time_window.penalty(current_time)
     total_penalty = total_penalty + p
 
-    let site_demand_kg = Double::from_int(target_node.demand.medical_kits) * 10.0 +
+    let site_demand_kg = Double::from_int(target_node.demand.medical_kits) *
+      10.0 +
       Double::from_int(target_node.demand.heavy_machinery) * 1500.0 +
       Double::from_int(target_node.demand.life_boats) * 400.0 +
       target_node.demand.food_water_tons * 1000.0

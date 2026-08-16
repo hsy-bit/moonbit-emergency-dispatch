@@ -1,0 +1,41 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "hsy-bit/moonbit-emergency-dispatch/src/gis"
+
+import {
+  "hsy-bit/moonbit-emergency-dispatch/src/core",
+  "hsy-bit/moonbit-emergency-dispatch/src/dispatch",
+  "hsy-bit/moonbit-emergency-dispatch/src/graph",
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn compute_bounding_box(Array[@core.Node]) -> BoundingBox
+
+pub fn export_graph_geojson(@graph.DynamicGraph) -> String
+
+pub fn export_route_geojson(@dispatch.VehicleRoute, @graph.DynamicGraph) -> String
+
+// Errors
+
+// Types and methods
+pub(all) struct BoundingBox {
+  min_lat : Double
+  max_lat : Double
+  min_lon : Double
+  max_lon : Double
+} derive(Eq, @debug.Debug)
+
+pub(all) struct GeoCoord {
+  latitude : Double
+  longitude : Double
+} derive(Eq, @debug.Debug)
+pub fn GeoCoord::to_h3(Self, Int) -> H3Index
+
+pub(all) struct H3Index {
+  resolution : Int
+  grid_id : String
+} derive(Eq, @debug.Debug)
+
+// Type aliases
+
+// Traits

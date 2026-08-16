@@ -36,12 +36,25 @@ test "Dijkstra and AStar pathfinding parity" {
   g.add_bidirectional_road(1, 3, 25.0, 80.0, 0.05)
 
   let truck = @core.Equipment::create_heavy_truck(101, "Truck-1", 1, 5000.0)
-  let res_dijkstra = g.dijkstra_shortest_path(1, 3, @core.WeatherSeverity::Clear, truck)
-  let res_astar = g.astar_shortest_path(1, 3, @core.WeatherSeverity::Clear, truck)
+  let res_dijkstra = g.dijkstra_shortest_path(
+    1,
+    3,
+    @core.WeatherSeverity::Clear,
+    truck,
+  )
+  let res_astar = g.astar_shortest_path(
+    1,
+    3,
+    @core.WeatherSeverity::Clear,
+    truck,
+  )
 
   inspect(res_dijkstra.is_reachable, content="true")
   inspect(res_astar.is_reachable, content="true")
-  inspect(res_dijkstra.total_time_minutes == res_astar.total_time_minutes, content="true")
+  inspect(
+    res_dijkstra.total_time_minutes == res_astar.total_time_minutes,
+    content="true",
+  )
 }
 
 ///|
@@ -68,8 +81,18 @@ test "Air corridor and drone traversal" {
   let truck = @core.Equipment::create_heavy_truck(101, "Truck-1", 1, 5000.0)
   let drone = @core.Equipment::create_rescue_drone(102, "Drone-1", 1)
 
-  let truck_res = g.dijkstra_shortest_path(1, 2, @core.WeatherSeverity::Clear, truck)
-  let drone_res = g.dijkstra_shortest_path(1, 2, @core.WeatherSeverity::Clear, drone)
+  let truck_res = g.dijkstra_shortest_path(
+    1,
+    2,
+    @core.WeatherSeverity::Clear,
+    truck,
+  )
+  let drone_res = g.dijkstra_shortest_path(
+    1,
+    2,
+    @core.WeatherSeverity::Clear,
+    drone,
+  )
 
   inspect(truck_res.is_reachable, content="false")
   inspect(drone_res.is_reachable, content="true")

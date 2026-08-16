@@ -1,12 +1,10 @@
 import {
-  "hsy-bit/moonbit-emergency-dispatch/src/core" @core,
-  "hsy-bit/moonbit-emergency-dispatch/src/graph" @graph,
+  "hsy-bit/moonbit-emergency-dispatch/src/core",
+  "hsy-bit/moonbit-emergency-dispatch/src/graph",
   "hsy-bit/moonbit-emergency-dispatch/src/dispatch" @dsp,
-  "hsy-bit/moonbit-emergency-dispatch/src/pareto" @pareto,
-  "hsy-bit/moonbit-emergency-dispatch/src/gis" @gis,
-  "hsy-bit/moonbit-emergency-dispatch/src/spec" @spec,
+  "hsy-bit/moonbit-emergency-dispatch/src/pareto",
+  "hsy-bit/moonbit-emergency-dispatch/src/gis",
+  "hsy-bit/moonbit-emergency-dispatch/src/spec",
 }
 
-options(
-  "is-main": true,
-)
+pkgtype(kind: "executable")

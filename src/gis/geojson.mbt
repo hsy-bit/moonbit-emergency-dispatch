@@ -45,7 +45,7 @@ pub fn export_graph_geojson(graph : @graph.DynamicGraph) -> String {
 /// Export single vehicle dispatch route to GeoJSON LineString string.
 pub fn export_route_geojson(
   route : @dispatch.VehicleRoute,
-  graph : @graph.DynamicGraph
+  graph : @graph.DynamicGraph,
 ) -> String {
   let buf = StringBuilder::new()
   buf.write_string("{\n")

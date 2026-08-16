@@ -6,8 +6,12 @@ fn run_earthquake_scenario() -> Unit {
 
   let graph = @graph.DynamicGraph::new()
 
-  let d1 = @core.Node::create_depot(1, "Provincial Reserve Depot A", 30.00, 103.00, 550.0)
-  let d2 = @core.Node::create_depot(2, "Municipal Emergency Base B", 30.20, 103.50, 620.0)
+  let d1 = @core.Node::create_depot(
+    1, "Provincial Reserve Depot A", 30.00, 103.00, 550.0,
+  )
+  let d2 = @core.Node::create_depot(
+    2, "Municipal Emergency Base B", 30.20, 103.50, 620.0,
+  )
 
   let tw_critical = @core.TimeWindow::new(0.0, 120.0, 30.0)
   let tw_high = @core.TimeWindow::new(0.0, 240.0, 60.0)
@@ -48,7 +52,9 @@ fn run_earthquake_scenario() -> Unit {
     650,
   )
 
-  let sh1 = @core.Node::create_shelter(201, "Red Cross Field Hospital", 30.10, 103.10, 520.0, 2000)
+  let sh1 = @core.Node::create_shelter(
+    201, "Red Cross Field Hospital", 30.10, 103.10, 520.0, 2000,
+  )
 
   graph.add_node(d1)
   graph.add_node(d2)
@@ -64,8 +70,12 @@ fn run_earthquake_scenario() -> Unit {
 
   graph.update_road_condition(1, 101, @core.RoadCondition::SevereDamage)
 
-  let truck1 = @core.Equipment::create_heavy_truck(1, "Heavy Digger Transport #1", 1, 8000.0)
-  let truck2 = @core.Equipment::create_heavy_truck(2, "Medical Rescue Vehicle #2", 2, 5000.0)
+  let truck1 = @core.Equipment::create_heavy_truck(
+    1, "Heavy Digger Transport #1", 1, 8000.0,
+  )
+  let truck2 = @core.Equipment::create_heavy_truck(
+    2, "Medical Rescue Vehicle #2", 2, 5000.0,
+  )
 
   let problem = @dsp.VRPTWProblem::new(
     graph,
@@ -78,12 +88,21 @@ fn run_earthquake_scenario() -> Unit {
   let config = @dsp.HybridSolverConfig::default_config()
   let plan = problem.solve_hybrid(config)
 
-  println(" > Total Fleet Distance: " + plan.total_fleet_distance_km.to_string() + " km")
-  println(" > Max Makespan:         " + plan.max_makespan_minutes.to_string() + " min")
+  println(
+    " > Total Fleet Distance: " +
+    plan.total_fleet_distance_km.to_string() +
+    " km",
+  )
+  println(
+    " > Max Makespan:         " + plan.max_makespan_minutes.to_string() + " min",
+  )
   println(" > Feasible Solution:    " + plan.is_feasible_solution.to_string())
 
   let contract_check = @spec.verify_dispatch_contract(problem, plan)
-  println(" > Contract Verified:    " + contract_check.is_reachable_verified.to_string())
+  println(
+    " > Contract Verified:    " +
+    contract_check.is_reachable_verified.to_string(),
+  )
 }
 
 ///|
@@ -94,7 +113,9 @@ fn run_flood_scenario() -> Unit {
 
   let graph = @graph.DynamicGraph::new()
 
-  let d1 = @core.Node::create_depot(1, "Flood Response Dock", 29.80, 106.50, 200.0)
+  let d1 = @core.Node::create_depot(
+    1, "Flood Response Dock", 29.80, 106.50, 200.0,
+  )
   let tw = @core.TimeWindow::new(0.0, 180.0, 20.0)
 
   let s1 = @core.Node::create_disaster_site(
@@ -121,8 +142,12 @@ fn run_flood_scenario() -> Unit {
   graph.add_waterway(1, 101, 15.0)
   graph.add_air_corridor(1, 101, 12.0)
 
-  let boat = @core.Equipment::create_amphibious_boat(10, "Amphibious Lifeboat #10", 1)
-  let drone = @core.Equipment::create_rescue_drone(11, "AeroDelivery Drone #11", 1)
+  let boat = @core.Equipment::create_amphibious_boat(
+    10, "Amphibious Lifeboat #10", 1,
+  )
+  let drone = @core.Equipment::create_rescue_drone(
+    11, "AeroDelivery Drone #11", 1,
+  )
 
   let problem = @dsp.VRPTWProblem::new(
     graph,
@@ -137,12 +162,18 @@ fn run_flood_scenario() -> Unit {
 
   let obj = @pareto.evaluate_plan_objective(plan, problem)
   println(" > 3D Pareto Objectives evaluated:")
-  println("    - Arrival Time Cost: " + obj.arrival_time_cost.to_string() + " min")
+  println(
+    "    - Arrival Time Cost: " + obj.arrival_time_cost.to_string() + " min",
+  )
   println("    - Safety Risk Cost:   " + obj.safety_risk_cost.to_string())
   println("    - Fuel/Energy Cost:   " + obj.energy_fuel_cost.to_string())
 
   let geojson = @gis.export_graph_geojson(graph)
-  println(" > GeoJSON Topology Export Length: " + geojson.length().to_string() + " bytes")
+  println(
+    " > GeoJSON Topology Export Length: " +
+    geojson.length().to_string() +
+    " bytes",
+  )
 }
 
 ///|

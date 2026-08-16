@@ -4,7 +4,7 @@ pub fn DynamicGraph::heuristic_time(
   self : DynamicGraph,
   u_id : Int,
   target_id : Int,
-  max_speed_kph : Double
+  max_speed_kph : Double,
 ) -> Double {
   let u_node = match self.nodes.get(u_id) {
     Some(n) => n
@@ -16,7 +16,7 @@ pub fn DynamicGraph::heuristic_time(
   }
   let dist = u_node.distance_km(t_node)
   let speed = if max_speed_kph > 0.0 { max_speed_kph } else { 80.0 }
-  (dist / speed) * 60.0
+  dist / speed * 60.0
 }
 
 ///|
@@ -26,7 +26,7 @@ pub fn DynamicGraph::astar_shortest_path(
   start_id : Int,
   target_id : Int,
   weather : @core.WeatherSeverity,
-  equipment : @core.Equipment
+  equipment : @core.Equipment,
 ) -> PathResult {
   if start_id == target_id {
     return {
@@ -46,7 +46,11 @@ pub fn DynamicGraph::astar_shortest_path(
   let open_set : Map[Int, Bool] = Map([])
 
   g_score.set(start_id, 0.0)
-  let h_start = self.heuristic_time(start_id, target_id, equipment.max_speed_kph)
+  let h_start = self.heuristic_time(
+    start_id,
+    target_id,
+    equipment.max_speed_kph,
+  )
   f_score.set(start_id, h_start)
   open_set.set(start_id, true)
   dist_km.set(start_id, 0.0)
@@ -81,8 +85,14 @@ pub fn DynamicGraph::astar_shortest_path(
       Some(g) => g
       None => 1000000000.0
     }
-    let current_k = match dist_km.get(current) { Some(k) => k; None => 0.0 }
-    let current_r = match dist_risk.get(current) { Some(r) => r; None => 0.0 }
+    let current_k = match dist_km.get(current) {
+      Some(k) => k
+      None => 0.0
+    }
+    let current_r = match dist_risk.get(current) {
+      Some(r) => r
+      None => 0.0
+    }
 
     let edges = match self.adj_list.get(current) {
       Some(e) => e
@@ -110,7 +120,11 @@ pub fn DynamicGraph::astar_shortest_path(
       if tentative_g < old_g {
         parent.set(neighbor, current)
         g_score.set(neighbor, tentative_g)
-        let h = self.heuristic_time(neighbor, target_id, equipment.max_speed_kph)
+        let h = self.heuristic_time(
+          neighbor,
+          target_id,
+          equipment.max_speed_kph,
+        )
         f_score.set(neighbor, tentative_g + h)
         dist_km.set(neighbor, current_k + edge.base_distance_km)
         dist_risk.set(neighbor, current_r + edge.traversal_risk_cost(weather))
@@ -151,9 +165,15 @@ pub fn DynamicGraph::astar_shortest_path(
 
   {
     path_nodes: rev_path,
-    total_distance_km: match dist_km.get(target_id) { Some(k) => k; None => 0.0 },
+    total_distance_km: match dist_km.get(target_id) {
+      Some(k) => k
+      None => 0.0
+    },
     total_time_minutes: final_g,
-    total_risk_cost: match dist_risk.get(target_id) { Some(r) => r; None => 0.0 },
+    total_risk_cost: match dist_risk.get(target_id) {
+      Some(r) => r
+      None => 0.0
+    },
     is_reachable: true,
   }
 }

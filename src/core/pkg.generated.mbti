@@ -1,0 +1,130 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "hsy-bit/moonbit-emergency-dispatch/src/core"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub(all) struct EdgeImpedance {
+  from_node : Int
+  to_node : Int
+  base_distance_km : Double
+  road_condition : RoadCondition
+  speed_limit_kph : Double
+  risk_factor : Double
+  gradient_slope : Double
+  is_air_corridor : Bool
+  is_waterway : Bool
+} derive(Eq, @debug.Debug)
+pub fn EdgeImpedance::effective_speed(Self, WeatherSeverity, Bool, Bool) -> Double
+pub fn EdgeImpedance::new_road(Int, Int, Double, Double, Double) -> Self
+pub fn EdgeImpedance::travel_time_minutes(Self, WeatherSeverity, Bool, Bool) -> Double
+pub fn EdgeImpedance::traversal_risk_cost(Self, WeatherSeverity) -> Double
+
+pub(all) struct Equipment {
+  id : Int
+  name : String
+  power_type : PowerType
+  max_payload_kg : Double
+  max_speed_kph : Double
+  explosion_proof : ExplosionProofLevel
+  energy_consumption_per_km : Double
+  is_amphibious : Bool
+  is_drone : Bool
+  home_depot_id : Int
+  available_time : Double
+} derive(Eq, @debug.Debug)
+pub fn Equipment::compute_energy_consumed(Self, Double, Double) -> Double
+pub fn Equipment::create_amphibious_boat(Int, String, Int) -> Self
+pub fn Equipment::create_ex_proof_vehicle(Int, String, Int) -> Self
+pub fn Equipment::create_heavy_truck(Int, String, Int, Double) -> Self
+pub fn Equipment::create_rescue_drone(Int, String, Int) -> Self
+
+pub(all) enum ExplosionProofLevel {
+  None
+  Basic
+  High
+  MilitaryGrade
+} derive(Eq, @debug.Debug)
+
+pub(all) struct Node {
+  id : Int
+  name : String
+  node_type : NodeType
+  latitude : Double
+  longitude : Double
+  elevation : Double
+  time_window : TimeWindow
+  urgency : UrgencyLevel
+  demand : ResourceDemand
+  population_count : Int
+} derive(Eq, @debug.Debug)
+pub fn Node::create_depot(Int, String, Double, Double, Double) -> Self
+pub fn Node::create_disaster_site(Int, String, Double, Double, Double, TimeWindow, UrgencyLevel, ResourceDemand, Int) -> Self
+pub fn Node::create_shelter(Int, String, Double, Double, Double, Int) -> Self
+pub fn Node::distance_km(Self, Self) -> Double
+
+pub(all) enum NodeType {
+  DisasterSite
+  Depot
+  Shelter
+  TransferNode
+} derive(Eq, @debug.Debug)
+pub fn NodeType::to_string(Self) -> String
+
+pub(all) enum PowerType {
+  DieselHeavy
+  GasolineMedium
+  ElectricBattery
+  HydrogenFuelCell
+} derive(Eq, @debug.Debug)
+
+pub(all) struct ResourceDemand {
+  medical_kits : Int
+  heavy_machinery : Int
+  life_boats : Int
+  drones : Int
+  food_water_tons : Double
+} derive(Eq, @debug.Debug)
+pub fn ResourceDemand::empty() -> Self
+pub fn ResourceDemand::is_satisfied(Self) -> Bool
+
+pub(all) enum RoadCondition {
+  Intact
+  MinorDamage
+  SevereDamage
+  Submerged
+  Blocked
+} derive(Eq, @debug.Debug)
+
+pub(all) struct TimeWindow {
+  earliest : Double
+  latest : Double
+  max_delay : Double
+} derive(Eq, @debug.Debug)
+pub fn TimeWindow::is_feasible(Self, Double) -> Bool
+pub fn TimeWindow::new(Double, Double, Double) -> Self
+pub fn TimeWindow::penalty(Self, Double) -> Double
+
+pub(all) enum UrgencyLevel {
+  Low
+  Medium
+  High
+  Critical
+} derive(Eq, @debug.Debug)
+
+pub(all) enum WeatherSeverity {
+  Clear
+  RainHeavy
+  FogDense
+  StormTyphoon
+} derive(Eq, @debug.Debug)
+
+// Type aliases
+
+// Traits

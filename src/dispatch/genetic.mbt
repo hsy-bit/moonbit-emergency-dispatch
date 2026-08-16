@@ -45,7 +45,7 @@ pub fn Chromosome::random(site_ids : Array[Int], seed : Int) -> Chromosome {
 /// Decode a chromosome into a multi-vehicle dispatch plan using greedy split heuristics.
 pub fn VRPTWProblem::decode_chromosome(
   self : VRPTWProblem,
-  ch : Chromosome
+  ch : Chromosome,
 ) -> DispatchPlan {
   let routes = Array::new()
   let fleet_len = self.fleet.length()
@@ -127,7 +127,7 @@ pub fn Chromosome::ox_crossover(
   p1 : Chromosome,
   p2 : Chromosome,
   cut1 : Int,
-  cut2 : Int
+  cut2 : Int,
 ) -> Chromosome {
   let len = p1.genes.length()
   if len <= 2 {
@@ -153,7 +153,10 @@ pub fn Chromosome::ox_crossover(
 
   while filled < len {
     let gene = p2.genes[p2_idx]
-    let is_c = match contained.get(gene) { Some(b) => b; None => false }
+    let is_c = match contained.get(gene) {
+      Some(b) => b
+      None => false
+    }
     if !is_c {
       child_genes[child_idx] = gene
       contained.set(gene, true)
@@ -168,7 +171,11 @@ pub fn Chromosome::ox_crossover(
 
 ///|
 /// Swap mutation operator.
-pub fn Chromosome::mutate_swap(self : Chromosome, i : Int, j : Int) -> Chromosome {
+pub fn Chromosome::mutate_swap(
+  self : Chromosome,
+  i : Int,
+  j : Int,
+) -> Chromosome {
   let len = self.genes.length()
   if len <= 1 {
     return self

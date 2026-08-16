@@ -3,7 +3,7 @@
 pub fn DynamicGraph::filter_passable_subgraph(
   self : DynamicGraph,
   equipment : @core.Equipment,
-  weather : @core.WeatherSeverity
+  weather : @core.WeatherSeverity,
 ) -> DynamicGraph {
   let sub_graph = DynamicGraph::new()
 
@@ -33,7 +33,7 @@ pub fn DynamicGraph::add_air_corridor(
   self : DynamicGraph,
   u : Int,
   v : Int,
-  distance_km : Double
+  distance_km : Double,
 ) -> Unit {
   let e1 : @core.EdgeImpedance = {
     from_node: u,
@@ -67,7 +67,7 @@ pub fn DynamicGraph::add_waterway(
   self : DynamicGraph,
   u : Int,
   v : Int,
-  distance_km : Double
+  distance_km : Double,
 ) -> Unit {
   let e1 : @core.EdgeImpedance = {
     from_node: u,
@@ -101,7 +101,7 @@ pub fn DynamicGraph::update_road_condition(
   self : DynamicGraph,
   u : Int,
   v : Int,
-  new_condition : @core.RoadCondition
+  new_condition : @core.RoadCondition,
 ) -> Unit {
   match self.adj_list.get(u) {
     Some(edges) => {

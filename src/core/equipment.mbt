@@ -38,7 +38,7 @@ pub fn Equipment::create_heavy_truck(
   id : Int,
   name : String,
   depot_id : Int,
-  payload_kg : Double
+  payload_kg : Double,
 ) -> Equipment {
   {
     id,
@@ -60,7 +60,7 @@ pub fn Equipment::create_heavy_truck(
 pub fn Equipment::create_ex_proof_vehicle(
   id : Int,
   name : String,
-  depot_id : Int
+  depot_id : Int,
 ) -> Equipment {
   {
     id,
@@ -82,7 +82,7 @@ pub fn Equipment::create_ex_proof_vehicle(
 pub fn Equipment::create_rescue_drone(
   id : Int,
   name : String,
-  depot_id : Int
+  depot_id : Int,
 ) -> Equipment {
   {
     id,
@@ -104,7 +104,7 @@ pub fn Equipment::create_rescue_drone(
 pub fn Equipment::create_amphibious_boat(
   id : Int,
   name : String,
-  depot_id : Int
+  depot_id : Int,
 ) -> Equipment {
   {
     id,
@@ -126,7 +126,7 @@ pub fn Equipment::create_amphibious_boat(
 pub fn Equipment::compute_energy_consumed(
   self : Equipment,
   distance_km : Double,
-  current_payload_kg : Double
+  current_payload_kg : Double,
 ) -> Double {
   let load_ratio = if self.max_payload_kg > 0.0 {
     current_payload_kg / self.max_payload_kg

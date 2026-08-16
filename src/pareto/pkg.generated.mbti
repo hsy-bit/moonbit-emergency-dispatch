@@ -1,0 +1,53 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "hsy-bit/moonbit-emergency-dispatch/src/pareto"
+
+import {
+  "hsy-bit/moonbit-emergency-dispatch/src/dispatch",
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn calculate_crowding_distance(Array[ParetoCandidate]) -> Array[ParetoCandidate]
+
+pub fn evaluate_plan_objective(@dispatch.DispatchPlan, @dispatch.VRPTWProblem) -> ParetoObjective
+
+pub fn non_dominated_sort(Array[ParetoCandidate]) -> Array[Array[ParetoCandidate]]
+
+pub fn select_best_topsis(ParetoArchive, DecisionWeights) -> ParetoCandidate?
+
+// Errors
+
+// Types and methods
+pub(all) struct DecisionWeights {
+  time_weight : Double
+  risk_weight : Double
+  energy_weight : Double
+} derive(Eq, @debug.Debug)
+pub fn DecisionWeights::balanced() -> Self
+
+pub(all) struct ParetoArchive {
+  capacity : Int
+  solutions : Array[ParetoCandidate]
+} derive(Eq, @debug.Debug)
+pub fn ParetoArchive::add_solution(Self, ParetoCandidate) -> Bool
+pub fn ParetoArchive::new(Int) -> Self
+
+pub(all) struct ParetoCandidate {
+  id : Int
+  plan : @dispatch.DispatchPlan
+  objective : ParetoObjective
+  rank : Int
+  crowding_distance : Double
+} derive(Eq, @debug.Debug)
+
+pub(all) struct ParetoObjective {
+  arrival_time_cost : Double
+  safety_risk_cost : Double
+  energy_fuel_cost : Double
+} derive(Eq, @debug.Debug)
+pub fn ParetoObjective::dominates(Self, Self) -> Bool
+pub fn ParetoObjective::new(Double, Double, Double) -> Self
+
+// Type aliases
+
+// Traits

@@ -10,7 +10,10 @@ test "Chromosome OX crossover preserves length and uniqueness" {
   let mut i = 0
   while i < child.genes.length() {
     let g = child.genes[i]
-    let is_s = match seen.get(g) { Some(b) => b; None => false }
+    let is_s = match seen.get(g) {
+      Some(b) => b
+      None => false
+    }
     if is_s {
       all_unique = false
     }

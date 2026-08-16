@@ -26,7 +26,7 @@ pub fn HybridSolverConfig::default_config() -> HybridSolverConfig {
 /// Execute hybrid GA-TS algorithm to solve the emergency equipment MD-VRPTW problem.
 pub fn VRPTWProblem::solve_hybrid(
   self : VRPTWProblem,
-  config : HybridSolverConfig
+  config : HybridSolverConfig,
 ) -> DispatchPlan {
   let site_ids = Array::new()
   let site_len = self.disaster_sites.length()
@@ -110,7 +110,9 @@ pub fn VRPTWProblem::solve_hybrid(
 
       seed = (seed * 1103515245 + 12345) & 0x7FFFFFFF
       let mut mut_check = Double::from_int(seed % 100) / 100.0
-      if mut_check < 0.0 { mut_check = -mut_check }
+      if mut_check < 0.0 {
+        mut_check = -mut_check
+      }
       if mut_check < config.mutation_rate {
         seed = (seed * 1103515245 + 12345) & 0x7FFFFFFF
         let m1 = seed % gene_len

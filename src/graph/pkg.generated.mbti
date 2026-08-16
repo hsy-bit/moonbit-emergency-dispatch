@@ -1,0 +1,41 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "hsy-bit/moonbit-emergency-dispatch/src/graph"
+
+import {
+  "hsy-bit/moonbit-emergency-dispatch/src/core",
+  "moonbitlang/core/debug",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub(all) struct DynamicGraph {
+  nodes : Map[Int, @core.Node]
+  adj_list : Map[Int, Array[@core.EdgeImpedance]]
+} derive(@debug.Debug)
+pub fn DynamicGraph::add_air_corridor(Self, Int, Int, Double) -> Unit
+pub fn DynamicGraph::add_bidirectional_road(Self, Int, Int, Double, Double, Double) -> Unit
+pub fn DynamicGraph::add_edge(Self, @core.EdgeImpedance) -> Unit
+pub fn DynamicGraph::add_node(Self, @core.Node) -> Unit
+pub fn DynamicGraph::add_waterway(Self, Int, Int, Double) -> Unit
+pub fn DynamicGraph::astar_shortest_path(Self, Int, Int, @core.WeatherSeverity, @core.Equipment) -> PathResult
+pub fn DynamicGraph::dijkstra_shortest_path(Self, Int, Int, @core.WeatherSeverity, @core.Equipment) -> PathResult
+pub fn DynamicGraph::filter_passable_subgraph(Self, @core.Equipment, @core.WeatherSeverity) -> Self
+pub fn DynamicGraph::heuristic_time(Self, Int, Int, Double) -> Double
+pub fn DynamicGraph::new() -> Self
+pub fn DynamicGraph::update_road_condition(Self, Int, Int, @core.RoadCondition) -> Unit
+
+pub(all) struct PathResult {
+  path_nodes : Array[Int]
+  total_distance_km : Double
+  total_time_minutes : Double
+  total_risk_cost : Double
+  is_reachable : Bool
+} derive(Eq, @debug.Debug)
+pub fn PathResult::none_path() -> Self
+
+// Type aliases
+
+// Traits

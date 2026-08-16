@@ -12,7 +12,7 @@ pub fn VRPTWProblem::tabu_search_refine(
   self : VRPTWProblem,
   initial_ch : Chromosome,
   max_iterations : Int,
-  tabu_tenure : Int
+  tabu_tenure : Int,
 ) -> Chromosome {
   let len = initial_ch.genes.length()
   if len <= 2 {

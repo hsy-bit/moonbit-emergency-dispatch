@@ -11,7 +11,7 @@ pub(all) struct ParetoObjective {
 pub fn ParetoObjective::new(
   time_cost : Double,
   risk_cost : Double,
-  energy_cost : Double
+  energy_cost : Double,
 ) -> ParetoObjective {
   {
     arrival_time_cost: time_cost,
@@ -24,7 +24,7 @@ pub fn ParetoObjective::new(
 /// Evaluate 3D Pareto objective vector from a dispatch plan and problem setup.
 pub fn evaluate_plan_objective(
   plan : @dispatch.DispatchPlan,
-  problem : @dispatch.VRPTWProblem
+  problem : @dispatch.VRPTWProblem,
 ) -> ParetoObjective {
   let time_cost = plan.max_makespan_minutes + plan.total_penalty_score
 
@@ -35,10 +35,18 @@ pub fn evaluate_plan_objective(
   let mut i = 0
   while i < r_len {
     let route = plan.routes[i]
-    let eq_opt = problem.fleet.iter().find_first(fn(e) { e.id == route.equipment_id })
+    let eq_opt = problem.fleet
+      .iter()
+      .find_first(fn(e) { e.id == route.equipment_id })
     let eq = match eq_opt {
       Some(e) => e
-      None => @core.Equipment::create_heavy_truck(route.equipment_id, "Unknown", route.depot_id, 1000.0)
+      None =>
+        @core.Equipment::create_heavy_truck(
+          route.equipment_id,
+          "Unknown",
+          route.depot_id,
+          1000.0,
+        )
     }
 
     let nodes = route.visit_sequence
@@ -54,7 +62,11 @@ pub fn evaluate_plan_objective(
         eq,
       )
       total_risk = total_risk + p_res.total_risk_cost
-      total_energy = total_energy + eq.compute_energy_consumed(p_res.total_distance_km, route.total_payload_kg)
+      total_energy = total_energy +
+        eq.compute_energy_consumed(
+          p_res.total_distance_km,
+          route.total_payload_kg,
+        )
       curr = target
       k = k + 1
     }
@@ -67,7 +79,8 @@ pub fn evaluate_plan_objective(
         eq,
       )
       total_risk = total_risk + ret_res.total_risk_cost
-      total_energy = total_energy + eq.compute_energy_consumed(ret_res.total_distance_km, 0.0)
+      total_energy = total_energy +
+        eq.compute_energy_consumed(ret_res.total_distance_km, 0.0)
     }
 
     i = i + 1
@@ -84,7 +97,7 @@ pub fn evaluate_plan_objective(
 /// Returns true if objective vector `a` dominates objective vector `b` (strictly better or equal in all, strictly better in at least one).
 pub fn ParetoObjective::dominates(
   self : ParetoObjective,
-  other : ParetoObjective
+  other : ParetoObjective,
 ) -> Bool {
   let time_le = self.arrival_time_cost <= other.arrival_time_cost
   let risk_le = self.safety_risk_cost <= other.safety_risk_cost

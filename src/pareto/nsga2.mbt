@@ -11,7 +11,7 @@ pub(all) struct ParetoCandidate {
 ///|
 /// Fast Non-Dominated Sorting algorithm (NSGA-II) dividing candidate solutions into Pareto fronts.
 pub fn non_dominated_sort(
-  candidates : Array[ParetoCandidate]
+  candidates : Array[ParetoCandidate],
 ) -> Array[Array[ParetoCandidate]] {
   let n = candidates.length()
   if n == 0 {
@@ -133,7 +133,7 @@ pub fn non_dominated_sort(
 ///|
 /// Calculate crowding distance for candidates in a Pareto front to maintain diversity.
 pub fn calculate_crowding_distance(
-  front : Array[ParetoCandidate]
+  front : Array[ParetoCandidate],
 ) -> Array[ParetoCandidate] {
   let len = front.length()
   if len <= 2 {
