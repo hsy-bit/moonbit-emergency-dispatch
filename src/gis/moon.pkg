@@ -1,0 +1,5 @@
+import {
+  "hsy-bit/moonbit-emergency-dispatch/src/core" @core,
+  "hsy-bit/moonbit-emergency-dispatch/src/graph" @graph,
+  "hsy-bit/moonbit-emergency-dispatch/src/dispatch" @dispatch,
+}

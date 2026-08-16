@@ -8,6 +8,17 @@ pub(all) enum NodeType {
 } derive(Eq, Debug)
 
 ///|
+/// String representation of NodeType for serialization.
+pub fn NodeType::to_string(self : NodeType) -> String {
+  match self {
+    DisasterSite => "DisasterSite"
+    Depot => "Depot"
+    Shelter => "Shelter"
+    TransferNode => "TransferNode"
+  }
+}
+
+///|
 /// Urgent classification level for disaster sites.
 pub(all) enum UrgencyLevel {
   Low // Low urgency, standard dispatch window
