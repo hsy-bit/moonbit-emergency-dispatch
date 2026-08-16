@@ -1,0 +1,3 @@
+import {
+  "hsy-bit/moonbit-emergency-dispatch/src/core" @core,
+}
